@@ -1,0 +1,33 @@
+"""Render the two public HTML files using private contact values."""
+import json
+from html import escape
+from pathlib import Path
+from string import Template
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def render():
+    contacts = json.loads((ROOT / ".contacts.json").read_text())
+    fields = {}
+    for key, scheme in (("whatsapp", "https"), ("taiwan", "tel"), ("us", "tel"),
+                        ("japan", "tel"), ("email", "mailto")):
+        url = contacts[key]["url"]
+        if urlsplit(url).scheme != scheme:
+            raise ValueError(f"Invalid {key} URL")
+        if key == "whatsapp" and urlsplit(url).hostname != "wa.me":
+            raise ValueError("Expected a WhatsApp click-to-chat link")
+        fields[key + "_url"] = escape(url)
+        fields[key + "_label"] = escape(contacts[key]["label"])
+    lost = Template((ROOT / "templates/lost.html").read_text()).substitute(fields)
+    home = (ROOT / "templates/home.html").read_text().replace("mailto:CONTACT_EMAIL", fields["email_url"])
+    for path, content in (("public/lost/index.html", lost), ("public/index.html", home)):
+        target = ROOT / path
+        pending = target.with_suffix(".tmp")
+        pending.write_text(content)
+        pending.replace(target)
+
+
+if __name__ == "__main__":
+    render()
