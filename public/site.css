@@ -35,10 +35,10 @@ h2{font-size:20px;margin:0}
 .offer b{margin-top:auto;padding-top:8px}.offer em{font-style:normal;margin-top:6px;text-align:center}
 @media(max-width:640px){body{padding:0;background:#101010}main{border-radius:0;padding-top:0}.banner{border-radius:0}.project{grid-template-columns:46px 1fr 46px}}
 
-/* Once Beacons renders, use its own signup copy. */
+/* The mirror owns the heading and description above the embedded fields. */
+#subscribe-title { font-weight: 700; }
 #subscribe [data-beacons-email-form] .beacons-embed-image,
-#subscribe:has(.beacons-embed-text) > h2,
-#subscribe:has(.beacons-embed-description) > p {
+#subscribe [data-beacons-email-form]:has(input) :is(.beacons-embed-text, .beacons-embed-description) {
   display: none;
 }
 #subscribe [data-beacons-email-form] .p-6 {
@@ -47,7 +47,10 @@ h2{font-size:20px;margin:0}
   max-width: 100%;
 }
 #subscribe [data-beacons-email-form] div:has(> .beacons-embed-input) {
+  /* Beacons applies a 400px max-width directly on this wrapper. */
+  max-width: none !important;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 #subscribe [data-beacons-email-form] .mt-6:empty {
