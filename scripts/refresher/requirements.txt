@@ -1,1 +1,8 @@
-# Python standard library only.
+# Stealth fetch stack for the Beacons profile (Cloudflare WAF blocks stock clients).
+# Build a dedicated venv (Python 3.12; system Python 3.14 has no wheels):
+#   ~/.local/bin/uv venv --python 3.12 .venv-refresher
+#   ~/.local/bin/uv pip install --python .venv-refresher/bin/python -r scripts/refresher/requirements.txt
+#   .venv-refresher/bin/python -m camoufox fetch   # first run: download Firefox + GeoIP
+camoufox[geoip]==0.5.9
+playwright==1.62.0
+botasaurus==4.0.97
