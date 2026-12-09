@@ -120,6 +120,9 @@ def build(archive, stage, fetch, *, collect=None, archive_only=False):
     socials, rows, offers = [], [], []
     for anchor in page.iter("a"):
         url = anchor.attrib["href"]
+        destination = urlsplit(url)
+        if destination.hostname == "beacons.ai" and destination.path.rstrip("/") == "/signup":
+            continue
         label = anchor.get("aria-label") or urlsplit(url).hostname
         if anchor in header.iter("a"):
             if label == "email":
