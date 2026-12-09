@@ -1,0 +1,7 @@
+{
+  "whatsapp": {"url": "https://wa.me/12025550100", "label": "WhatsApp"},
+  "taiwan": {"url": "tel:+12025550101", "label": "Taiwan phone"},
+  "us": {"url": "tel:+12025550100", "label": "US phone"},
+  "japan": {"url": "tel:+12025550102", "label": "Japan phone"},
+  "email": {"url": "mailto:owner@example.com", "label": "owner@example.com"}
+}

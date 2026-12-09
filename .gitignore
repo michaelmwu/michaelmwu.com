@@ -1,0 +1,8 @@
+*.zip
+__pycache__/
+.DS_Store
+.wrangler/
+.context/
+.contacts.json
+public/index.html
+public/lost/index.html

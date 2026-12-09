@@ -1,0 +1,102 @@
+@font-face{font-family:Poppins;src:url(/assets/poppins-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(/assets/poppins-700.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{background:#101010;color:#fefefe;font:16px/1.4 Poppins,Arial,sans-serif}
+body{margin:0;padding:72px 0 144px;isolation:isolate}
+body::before{content:"";position:fixed;inset:-15%;background:#aaa var(--portrait) center/cover;filter:blur(100px);z-index:-1}
+main{max-width:720px;margin:auto;background:#101010;border-radius:24px;padding:48px 20px 100px;text-align:center}
+header,.projects,.shop,#subscribe{max-width:560px;margin-inline:auto}
+header{position:relative}
+.banner{aspect-ratio:2;background:#fefefe;margin:0 -20px;border-radius:8px}
+.top,.subscribe,.offer em{display:inline-block;background:#fefefe;color:#101010;border-radius:36px;padding:8px 15px;font-size:14px;font-weight:700;text-decoration:none}
+.top{position:absolute;left:0;top:16px;background:#eee}
+.portrait{display:block;position:relative;width:134px;height:134px;margin:-65px auto 0;border-radius:50%;border:2px solid #fff}
+h1{font-weight:400;font-size:21px;margin:12px 0 4px}
+header p{margin:4px auto 8px;padding:0 24px}
+nav{display:flex;justify-content:center;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #5acbff;outline-offset:3px}
+.social{display:grid;place-items:center;width:44px;height:44px}
+.social svg{width:28px;height:28px}
+.projects{display:grid;gap:12px;margin-top:24px}
+.project{display:grid;grid-template-columns:50px 1fr 50px;align-items:center;min-height:65px;padding:8px;border:2px solid #fefefe;border-radius:36px;background:#1f2125;line-height:1.3}
+.project img,.project svg{width:45px;height:45px;border-radius:50%;object-fit:cover}
+.project span{grid-column:2}
+.project small,.offer small{display:block;font-size:14px}
+.project:hover,.offer:hover{background:#303238}
+#subscribe{margin-top:24px;background:#1f2125;padding:26px 18px;border-radius:24px}
+h2{font-size:20px;margin:0}
+#subscribe p{margin:8px auto 16px}
+.shop{margin-top:26px;display:grid;gap:16px}
+.offer{display:flex;text-align:left;background:#1f2125;border-radius:8px;overflow:hidden}
+.offer img{width:44.45%;aspect-ratio:1;object-fit:cover}
+.offer span{flex:1;min-width:0;padding:16px;display:flex;align-items:flex-start;flex-direction:column}
+.offer strong{font-size:18px}.offer small{margin-top:4px}
+.offer b{margin-top:auto;padding-top:8px}.offer em{font-style:normal;margin-top:6px;text-align:center}
+@media(max-width:640px){body{padding:0;background:#101010}main{border-radius:0;padding-top:0}.banner{border-radius:0}.project{grid-template-columns:46px 1fr 46px}}
+
+/* The mirror owns the heading and description above the embedded fields. */
+#subscribe-title { font-weight: 700; }
+#subscribe [data-beacons-email-form] .beacons-embed-image,
+#subscribe [data-beacons-email-form]:has(input) :is(.beacons-embed-text, .beacons-embed-description) {
+  display: none;
+}
+#subscribe [data-beacons-email-form] .p-6 {
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+}
+#subscribe [data-beacons-email-form] div:has(> .beacons-embed-input) {
+  /* Beacons applies a 400px max-width directly on this wrapper. */
+  max-width: none !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+#subscribe [data-beacons-email-form] .mt-6:empty {
+  display: none;
+}
+#subscribe .beacons-embed-input,
+#subscribe .beacons-embed-button {
+  position: static;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font: inherit;
+}
+#subscribe .beacons-embed-input:focus-visible,
+#subscribe .beacons-embed-button:focus-visible {
+  outline: 3px solid #5acbff;
+  outline-offset: 2px;
+}
+#subscribe:has(.beacons-embed-input) > .subscribe {
+  display: none;
+}
+#subscribe .subscribe[hidden] { display: none; }
+#subscribe-dialog {
+  box-sizing: border-box;
+  width: min(600px, calc(100% - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 48px 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  text-align: center;
+  font-family: inherit;
+}
+#subscribe-dialog::backdrop { background: rgb(0 0 0 / 52%); }
+#subscribe-dialog > button {
+  position: absolute; top: 8px; right: 8px;
+  width: 44px; height: 44px;
+  border: 0; background: transparent; color: inherit;
+  font: 28px/1 sans-serif; cursor: pointer;
+}
+.dialog-portrait { border-radius: 50%; object-fit: cover; }
+#subscribe-dialog #subscribe {
+  margin: 16px auto 0;
+  background: white; border: 2px solid #505050; color: #222;
+}
+#subscribe-dialog :is(.beacons-embed-input, .beacons-embed-button) { border-radius: 32px; }

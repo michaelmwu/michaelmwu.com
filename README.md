@@ -1,0 +1,28 @@
+# michaelmwu.com
+
+A static copy of Michael Wu’s Beacons profile and a lost-item contact page at `/lost`. Purchases, booking and subscriber signup take place on Beacons.
+
+## Local setup
+
+Copy `contacts.example.json` to `.contacts.json`, fill in the private contact labels and destinations, and run `python3 scripts/render_contacts.py`. The contact file and the two rendered HTML files stay outside Git. Only the rendered `public/` directory is deployed. Back up the real contact file privately.
+
+## Refresh the homepage
+
+1. Open the published Beacons profile in Chrome. Scroll through the product cards and save the page as **Webpage, Complete**. ZIP the HTML file together with its companion assets directory.
+2. From this repository run `python3 scripts/import_snapshot.py /path/to/Archive.zip`. Python 3.9+ is required. For new product artwork referenced remotely in the saved page, add `--fetch-images`. Previously imported artwork is available offline.
+3. Review the changed links, artwork and prices with `git diff` and in a preview. Changing a destination or deliberately removing a link requires `--allow-removals`. An invalid snapshot fails before replacing the homepage. Keep the original ZIP outside Git.
+4. Commit the refreshed homepage template and assets. The importer targets the social, link, subscription and store blocks in this profile. Check the layout after Beacons format or theme changes.
+
+## Cloudflare Pages
+
+The Pages project is `michaelmwu-com`. Publish the `public` directory with Wrangler and credentials scoped for Pages. For a preview run `wrangler pages deploy public --project-name michaelmwu-com --branch preview`. After checking the preview, publish the same commit with `--branch main`.
+
+The outbound click listener calls Cloudflare Zaraz on domains where Zaraz is enabled. Configure a Zaraz trigger for the event name `outbound_click` and an analytics tool action that forwards `link_id`, `link_label`, and `page_path`. Group events by link ID in the destination. Link IDs stay stable across label and order changes. A regular anchor handles navigation, including when JavaScript is disabled.
+
+The homepage loads the Beacons audience embed for inline signup. The hosted signup link remains available if the embed fails to render. Update contacts in `.contacts.json` and rerun the render command.
+
+## Protecting the contact page
+
+The contact links are public on the deployed page. The site requests that search engines omit `/lost`. A Cloudflare zone rule can reduce repeated scraping. Scope a rate limit to the paths `/lost` and `/lost/`, with an initial threshold of 10 requests from one IP in 10 seconds and a 10-second block. Review Security Events to tune it. This rule requires zone WAF access. The separate Pages preview hostname has its own exposure, so restrict preview deployments with Cloudflare Access when the production domain is active.
+
+For apex production, assign the same static build to the `michaelmwu-site` Worker on the existing `michaelmwu.com/*` zone route. Publish it with `wrangler deploy --config wrangler.site.jsonc` after checking the Pages preview. At cutover, limit the Beacons redirect to the www and bio hosts.
