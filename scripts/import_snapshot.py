@@ -152,7 +152,8 @@ def build(archive, stage, fetch):
 <nav aria-label="Social links">{''.join(socials)}</nav></header>
 <section class="projects" aria-label="Links">{chr(10).join(rows)}</section>
 <section id="subscribe"><h2>{phrase(page.find('.//*[@data-bx-part="title"]'))}</h2>
-<p>{phrase(page.find('.//*[@data-bx-part="description"]'))}</p>{subscribe}</section>
+<p>{phrase(page.find('.//*[@data-bx-part="description"]'))}</p><div id="53048c78-9d09-4f28-b999-31942e0a9c16" data-beacons-email-form></div>
+<script defer src="/subscribe.js"></script>{subscribe}</section>
 <section class="shop"><h2>{section}</h2>{chr(10).join(offers)}</section>
 </main></body></html>
 """

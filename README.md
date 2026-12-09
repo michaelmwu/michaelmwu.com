@@ -19,7 +19,7 @@ The Pages project is `michaelmwu-com`. Publish the `public` directory with Wrang
 
 The outbound click listener calls Cloudflare Zaraz on domains where Zaraz is enabled. Configure a Zaraz trigger for the event name `outbound_click` and an analytics tool action that forwards `link_id`, `link_label`, and `page_path`. Group events by link ID in the destination. Link IDs stay stable across label and order changes. A regular anchor handles navigation, including when JavaScript is disabled.
 
-The subscribe link opens the original profile at its signup section. No subscriber data passes through the static site. Update contacts in `.contacts.json` and rerun the render command.
+The homepage loads the Beacons audience embed for inline signup. The hosted signup link remains available if the embed fails to render. Update contacts in `.contacts.json` and rerun the render command.
 
 ## Protecting the contact page
 
