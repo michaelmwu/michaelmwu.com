@@ -126,6 +126,7 @@ def main():
     with TemporaryDirectory(dir=None if args.dry_run else args.out) as tmp:
         stage = Path(tmp)
         if args.source and args.source.suffix.lower() == ".zip":
+            engine = "saved"
             source = args.source
         else:
             if args.source:
