@@ -24,3 +24,5 @@ The homepage loads the Beacons audience embed for inline signup. The hosted sign
 ## Protecting the contact page
 
 The contact links are public on the deployed page. The site requests that search engines omit `/lost`. A Cloudflare zone rule can reduce repeated scraping. Scope a rate limit to the paths `/lost` and `/lost/`, with an initial threshold of 10 requests from one IP in 10 seconds and a 10-second block. Review Security Events to tune it. This rule requires zone WAF access. The separate Pages preview hostname has its own exposure, so restrict preview deployments with Cloudflare Access when the production domain is active.
+
+For apex production, assign the same static build to the `michaelmwu-site` Worker on the existing `michaelmwu.com/*` zone route. Publish it with `wrangler deploy --config wrangler.site.jsonc` after checking the Pages preview. At cutover, limit the Beacons redirect to the www and bio hosts.

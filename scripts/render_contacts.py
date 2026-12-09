@@ -20,6 +20,7 @@ def render():
             raise ValueError("Expected a WhatsApp click-to-chat link")
         fields[key + "_url"] = escape(url)
         fields[key + "_label"] = escape(contacts[key]["label"])
+    fields["clicks"] = (ROOT / "public/clicks.js").read_text()
     lost = Template((ROOT / "templates/lost.html").read_text()).substitute(fields)
     home = (ROOT / "templates/home.html").read_text().replace("mailto:CONTACT_EMAIL", fields["email_url"])
     for path, content in (("public/lost/index.html", lost), ("public/index.html", home)):

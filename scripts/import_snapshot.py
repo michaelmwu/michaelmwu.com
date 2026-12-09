@@ -144,7 +144,7 @@ def build(archive, stage, fetch):
     section = phrase(page.find('.//*[@data-bx-part="block-title"]'))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{name}</title><meta name="description" content="{bio}">
+<title>@michaelmwu | {name}</title><meta name="description" content="{bio}">
 <link rel="canonical" href="https://michaelmwu.com/"><link rel="stylesheet" href="/site.css">
 <script defer src="/clicks.js"></script></head><body style="--portrait:url('{portrait}')">
 <main><header><div class="banner"></div><a class="top" href="#subscribe">Subscribe</a>
@@ -154,6 +154,8 @@ def build(archive, stage, fetch):
 <section id="subscribe" aria-labelledby="subscribe-title"><h2 id="subscribe-title">Subscribe to {name}</h2>
 <p>Get occasional updates by email.</p><div id="53048c78-9d09-4f28-b999-31942e0a9c16" data-beacons-email-form></div>
 <script defer src="/subscribe.js"></script>{subscribe}</section>
+<dialog id="subscribe-dialog" aria-labelledby="subscribe-title"><button type="button" aria-label="Close signup" autofocus>×</button>
+<img class="dialog-portrait" src="{portrait}" alt="" width="80" height="80"></dialog>
 <section class="shop"><h2>{section}</h2>{chr(10).join(offers)}</section>
 </main></body></html>
 """

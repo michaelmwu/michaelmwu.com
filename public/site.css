@@ -74,3 +74,29 @@ h2{font-size:20px;margin:0}
 #subscribe:has(.beacons-embed-input) > .subscribe {
   display: none;
 }
+#subscribe .subscribe[hidden] { display: none; }
+#subscribe-dialog {
+  box-sizing: border-box;
+  width: min(600px, calc(100% - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 48px 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  text-align: center;
+  font-family: inherit;
+}
+#subscribe-dialog::backdrop { background: rgb(0 0 0 / 52%); }
+#subscribe-dialog > button {
+  position: absolute; top: 8px; right: 8px;
+  width: 44px; height: 44px;
+  border: 0; background: transparent; color: inherit;
+  font: 28px/1 sans-serif; cursor: pointer;
+}
+.dialog-portrait { border-radius: 50%; object-fit: cover; }
+#subscribe-dialog #subscribe {
+  margin: 16px auto 0;
+  background: white; border: 2px solid #505050; color: #222;
+}
+#subscribe-dialog :is(.beacons-embed-input, .beacons-embed-button) { border-radius: 32px; }
