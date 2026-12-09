@@ -65,7 +65,7 @@ def icon(svg):
     return ET.tostring(result, encoding="unicode")
 
 
-def build(archive, stage, fetch):
+def build(archive, stage, fetch, *, collect=None, archive_only=False):
     docs = [n for n in archive.namelist() if n.endswith(".html") and "__MACOSX/" not in n]
     if len(docs) != 1:
         raise ValueError("Expected one saved HTML page")
@@ -74,24 +74,28 @@ def build(archive, stage, fetch):
     if page is None:
         raise ValueError("Missing rendered profile")
 
-    def image(src):
+    def image(src, *, product=False):
         url = urlsplit(src)
         if url.scheme:
             if url.scheme != "https" or url.hostname not in {"cdn.beacons.ai", "images.unsplash.com"}:
-                raise ValueError("Unsupported product image host")
-            # Stable cache names allow an unchanged export to rebuild offline.
-            filename = "offer-" + sha256(src.encode()).hexdigest()[:16] + ".jpg"
-            cached = PUBLIC / "assets" / filename
-            if cached.exists():
-                return "/assets/" + filename
-            if not fetch:
-                raise ValueError("New remote product artwork. Review it and rerun with --fetch-images")
-            with urlopen(src, timeout=30) as response:
-                data = response.read()
+                raise ValueError("Unsupported image host")
+            digest = sha256(src.encode()).hexdigest()
+            member = f"remote/{digest}"
+            cached = PUBLIC / "assets" / ("offer-" + digest[:16] + ".jpg")
+            if member in archive.NameToInfo:
+                data = archive.read(member)
+            elif not archive_only and cached.is_file():
+                data = cached.read_bytes()
+            elif fetch and not archive_only:
+                with urlopen(src, timeout=30) as response:
+                    data = response.read()
+            else:
+                raise ValueError("Missing remote artwork in archive: " + url.path)
         else:
-            member = PurePosixPath(docs[0]).parent / unquote(url.path)
-            data = archive.read(str(member))
-            filename = "profile-" + sha256(data).hexdigest()[:16]
+            member = str(PurePosixPath(docs[0]).parent / unquote(url.path))
+            if PurePosixPath(member).is_absolute() or ".." in PurePosixPath(member).parts:
+                raise ValueError("Unsafe image path in snapshot")
+            data = archive.read(member)
         if data.startswith(b"\xff\xd8\xff"):
             ext = ".jpg"
         elif data.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -100,10 +104,12 @@ def build(archive, stage, fetch):
             ext = ".webp"
         else:
             raise ValueError("Expected a JPEG, PNG or WebP image")
-        if url.scheme and ext != ".jpg":
-            raise ValueError("Expected a JPEG product image")
-        if not url.scheme:
-            filename += ext
+        if collect is not None:
+            collect(member, data)
+        if url.scheme and ext == ".jpg" and product:
+            filename = "offer-" + digest[:16] + ext
+        else:
+            filename = "profile-" + sha256(data).hexdigest()[:16] + ext
         (stage / filename).write_bytes(data)
         return "/assets/" + filename
 
@@ -114,6 +120,9 @@ def build(archive, stage, fetch):
     socials, rows, offers = [], [], []
     for anchor in page.iter("a"):
         url = anchor.attrib["href"]
+        destination = urlsplit(url)
+        if destination.hostname == "beacons.ai" and destination.path.rstrip("/") == "/signup":
+            continue
         label = anchor.get("aria-label") or urlsplit(url).hostname
         if anchor in header.iter("a"):
             if label == "email":
@@ -133,7 +142,7 @@ def build(archive, stage, fetch):
             src = re.search(r'url\((.*?)\)', style)[1].strip('"\'')
             dest = url.split("?")[0]
             offers.append(link(dest, label.removeprefix("Store item LIB card - "),
-                               f'<img src="{image(src)}" alt=""><span><strong>{title}</strong>'
+                               f'<img src="{image(src, product=True)}" alt=""><span><strong>{title}</strong>'
                                f'<small>{duration}</small><b>{price}</b><em>{action}</em></span>', "offer"))
         elif urlsplit(url).hostname != "account.beacons.ai":
             raise ValueError(f"Unrecognized link block: {label}")
