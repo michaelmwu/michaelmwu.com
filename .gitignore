@@ -5,4 +5,5 @@ __pycache__/
 .context/
 .contacts.json
 public/index.html
+public/links/index.html
 public/lost/index.html
