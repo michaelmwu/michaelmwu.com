@@ -2,9 +2,11 @@
 
 A static copy of Michael Wu’s Beacons profile and a lost-item contact page at `/lost`. Purchases, booking and subscriber signup take place on Beacons.
 
+Use `https://michaelmwu.com/links` on QR codes. The links page and the current homepage use the same Beacons snapshot, so one import updates both.
+
 ## Local setup
 
-Copy `contacts.example.json` to `.contacts.json`, fill in the private contact labels and destinations, and run `python3 scripts/render_contacts.py`. The contact file and the two rendered HTML files stay outside Git. Only the rendered `public/` directory is deployed. Back up the real contact file privately.
+Copy `contacts.example.json` to `.contacts.json`, fill in the private contact labels and destinations, and run `python3 scripts/render_contacts.py`. The contact file and rendered HTML files stay outside Git. Only the rendered `public/` directory is deployed. Back up the real contact file privately.
 
 ## Refresh the homepage
 

@@ -1,4 +1,4 @@
-"""Render the two public HTML files using private contact values."""
+"""Render the public HTML files using private contact values."""
 import json
 from html import escape
 from pathlib import Path
@@ -23,8 +23,17 @@ def render():
     fields["clicks"] = (ROOT / "public/clicks.js").read_text()
     lost = Template((ROOT / "templates/lost.html").read_text()).substitute(fields)
     home = (ROOT / "templates/home.html").read_text().replace("mailto:CONTACT_EMAIL", fields["email_url"])
-    for path, content in (("public/lost/index.html", lost), ("public/index.html", home)):
+    links = home.replace(
+        'rel="canonical" href="https://michaelmwu.com/"',
+        'rel="canonical" href="https://michaelmwu.com/links/"',
+    )
+    for path, content in (
+        ("public/lost/index.html", lost),
+        ("public/index.html", home),
+        ("public/links/index.html", links),
+    ):
         target = ROOT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
         pending = target.with_suffix(".tmp")
         pending.write_text(content)
         pending.replace(target)
