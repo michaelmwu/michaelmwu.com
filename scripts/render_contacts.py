@@ -1,5 +1,6 @@
 """Render the public HTML files using private contact values."""
 import json
+import os
 from html import escape
 from pathlib import Path
 from string import Template
@@ -27,10 +28,13 @@ def render():
         'rel="canonical" href="https://michaelmwu.com/"',
         'rel="canonical" href="https://michaelmwu.com/links/"',
     )
+    public_dsn = os.environ.get("PUBLIC_SENTRY_DSN", "")
+    diagnostics = '<script type="module" src="/diagnostics.js"></script>' if public_dsn else ""
     for path, content in (
-        ("public/lost/index.html", lost),
-        ("public/index.html", home),
-        ("public/links/index.html", links),
+        ("public/lost/index.html", lost.replace("</body>", diagnostics + "</body>")),
+        ("public/index.html", home.replace("</body>", diagnostics + "</body>")),
+        ("public/links/index.html", links.replace("</body>", diagnostics + "</body>")),
+        ("public/diagnostics-config.js", f"export default {json.dumps(public_dsn)};\n"),
     ):
         target = ROOT / path
         target.parent.mkdir(parents=True, exist_ok=True)

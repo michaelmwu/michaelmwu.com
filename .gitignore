@@ -7,3 +7,4 @@ __pycache__/
 public/index.html
 public/links/index.html
 public/lost/index.html
+public/diagnostics-config.js

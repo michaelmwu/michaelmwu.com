@@ -30,3 +30,9 @@ The contact links are public on the deployed page. The site requests that search
 For apex production, assign the same static build to the `michaelmwu-site` Worker on the existing `michaelmwu.com/*` zone route. Publish it with `wrangler deploy --config wrangler.site.jsonc` after checking the Pages preview. At cutover, limit the Beacons redirect to the www and bio hosts.
 
 To verify a saved export before importing it, run `python3 scripts/refresher/refresh_beacons.py --source /path/to/Archive.zip --dry-run`. This packages the HTML and its referenced artwork in scratch storage and rebuilds it using only archive contents. Omit `--dry-run` to retain the verified ZIP in `snapshots/`. For a saved HTML document with absolute image URLs, pass `--fetch-images` to download missing artwork. Without `--source`, the refresher tries a standard HTTPS request and reports an access denial if Beacons blocks it.
+
+## Optional browser diagnostics
+
+Set `PUBLIC_SENTRY_DSN` through project deployment configuration before running `python3 scripts/render_contacts.py`. The public client key belongs to the `michaelmwu-com-web` project on `https://sentry.travelwithmoo.com`. The renderer regenerates the ignored browser configuration on each build. With no key, the rendered pages load no diagnostics code. This static site has no server runtime and does not use `SENTRY_DSN`.
+
+Visitors can opt in or withdraw using **Error diagnostics** at the bottom of each page. Global Privacy Control disables capture. The reporter sends one event of each type per page load, using only a fixed error category, a timestamp, and a random event ID. Sentry must discard client IP and request headers at ingestion and allow the intended site origin. The browser uses the [Sentry Envelope protocol](https://develop.sentry.dev/sdk/foundations/envelopes/).
