@@ -1,0 +1,17 @@
+.error-diagnostics {
+  margin: 32px auto 0;
+  padding: 12px 16px;
+  max-width: 560px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.error-diagnostics p {
+  margin: 8px 0 0;
+}
+
+.error-diagnostics input {
+  accent-color: #158880;
+}
