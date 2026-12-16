@@ -13,7 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def render(*, cloudflare_build=False):
     public_dsn = os.environ.get("PUBLIC_SENTRY_DSN", "")
-    if cloudflare_build:
+    if cloudflare_build and os.environ.get("CF_PAGES_BRANCH", "main") != "main":
+        contacts_json = (ROOT / "contacts.example.json").read_text()
+        public_dsn = ""
+    elif cloudflare_build:
         contacts_json = os.environ.get("SITE_CONTACTS_JSON")
         if not contacts_json:
             raise SystemExit("Missing SITE_CONTACTS_JSON build secret")
@@ -56,7 +59,7 @@ def render(*, cloudflare_build=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cloudflare-build", action="store_true",
-                        help="Require the production Worker build secrets")
+                        help="Render Pages previews with sample data and require secrets on main")
     args = parser.parse_args()
     try:
         render(cloudflare_build=args.cloudflare_build)
