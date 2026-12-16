@@ -19,6 +19,16 @@ Copy `contacts.example.json` to `.contacts.json`, fill in the private contact la
 
 The Pages project is `michaelmwu-com`. Publish the `public` directory with Wrangler and credentials scoped for Pages. For a preview run `wrangler pages deploy public --project-name michaelmwu-com --branch preview`. After checking the preview, publish the same commit with `--branch main`.
 
+### GitHub deployment for the apex Worker
+
+Connect the existing `michaelmwu-site` Worker to this repository in **Settings → Builds**. Select `main` as the production branch, use the repository root, and disable branch builds and previews.
+
+- Build command `python3 scripts/render_contacts.py --cloudflare-build`
+- Deploy command `npx --yes wrangler@4.90.0 deploy --config wrangler.site.jsonc`
+- Production build secrets `SITE_CONTACTS_JSON` containing the private contact configuration and `PUBLIC_SENTRY_DSN` for `michaelmwu-com-web` (project 19)
+
+The build stops if production configuration is missing or the Sentry key targets a different project. Keep both values in **Build variables and secrets**. The separate `michaelmwu-com` Pages project uses Direct Upload for previews and needs its existing upload path.
+
 ### Automatic publish
 
 `scripts/publish_pages.py` renders `public/` from `.contacts.json` plus `PUBLIC_SENTRY_DSN` and publishes the same tree to the `michaelmwu-com` Pages project and the `michaelmwu-site` Worker, then verifies the live origin serves the fresh render. It needs `CLOUDFLARE_API_TOKEN` (Pages + Workers deploy scope) and `PUBLIC_SENTRY_DSN` in the environment; `CLOUDFLARE_ACCOUNT_ID` is optional when the token covers one account. The token must never be written into the repository, the rendered files or logs — request it from the operator per run through the Paseo secrets integration instead of persisting it anywhere.
