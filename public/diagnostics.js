@@ -1,6 +1,7 @@
 import publicDsn from './diagnostics-config.js';
 
 const consentKey = 'michaelmwu-diagnostics-consent-v1';
+const siteOrigin = 'https://michaelmwu.com';
 
 function parseDsn(value) {
   try {
@@ -29,17 +30,19 @@ function installDiagnostics(endpoint) {
   const form = document.createElement('fieldset');
   form.innerHTML = '<legend>Error diagnostics</legend>' +
     '<label><input type="checkbox"> Share basic error reports</label>' +
-    '<p>Reports include the error category and time.</p>';
+    '<p>Reports include the error category and time and are kept for 30 days. ' +
+    'Restricted operational logs may include IP address, path, time, status, and browser user agent.</p>';
   const checkbox = form.querySelector('input');
   const description = form.querySelector('p');
   description.id = 'diagnostics-description';
   checkbox.setAttribute('aria-describedby', description.id);
+  const disclosure = description.textContent;
   const refreshPreference = () => {
     checkbox.disabled = navigator.globalPrivacyControl === true;
     checkbox.checked = hasConsent();
     description.textContent = checkbox.disabled
       ? 'Error reporting is off because Global Privacy Control is enabled.'
-      : 'Reports include the error category and time.';
+      : disclosure;
   };
   checkbox.addEventListener('change', () => {
     try {
@@ -89,4 +92,4 @@ function installDiagnostics(endpoint) {
 }
 
 const endpoint = parseDsn(publicDsn);
-if (endpoint) installDiagnostics(endpoint);
+if (endpoint && location.origin === siteOrigin) installDiagnostics(endpoint);
