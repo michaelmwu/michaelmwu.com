@@ -30,8 +30,9 @@ function installDiagnostics(endpoint) {
   const form = document.createElement('fieldset');
   form.innerHTML = '<legend>Error diagnostics</legend>' +
     '<label><input type="checkbox"> Share basic error reports</label>' +
-    '<p>Reports include the error category and time and are kept for 30 days. ' +
-    'Restricted operational logs may include IP address, path, time, status, and browser user agent.</p>';
+    '<p>If you opt in, we send the error category and time to Moo Sentry and keep the report for 30 days.</p>' +
+    '<details><summary>Privacy details</summary>' +
+    '<p>Restricted operational logs may include IP address, path, time, status, and browser user agent.</p></details>';
   const checkbox = form.querySelector('input');
   const description = form.querySelector('p');
   description.id = 'diagnostics-description';
