@@ -15,3 +15,12 @@
 .error-diagnostics input {
   accent-color: #158880;
 }
+
+.error-diagnostics details {
+  margin-top: 8px;
+}
+
+.error-diagnostics summary {
+  cursor: pointer;
+  text-decoration: underline;
+}
