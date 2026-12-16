@@ -19,6 +19,12 @@ Copy `contacts.example.json` to `.contacts.json`, fill in the private contact la
 
 The Pages project is `michaelmwu-com`. Publish the `public` directory with Wrangler and credentials scoped for Pages. For a preview run `wrangler pages deploy public --project-name michaelmwu-com --branch preview`. After checking the preview, publish the same commit with `--branch main`.
 
+### Automatic publish
+
+`scripts/publish_pages.py` renders `public/` from `.contacts.json` plus `PUBLIC_SENTRY_DSN` and publishes the same tree to the `michaelmwu-com` Pages project and the `michaelmwu-site` Worker, then verifies the live origin serves the fresh render. It needs `CLOUDFLARE_API_TOKEN` (Pages + Workers deploy scope) and `PUBLIC_SENTRY_DSN` in the environment; `CLOUDFLARE_ACCOUNT_ID` is optional when the token covers one account. The token must never be written into the repository, the rendered files or logs — request it from the operator per run through the Paseo secrets integration instead of persisting it anywhere.
+
+The render always regenerates the gitignored `public/diagnostics-config.js`, so deploys can only run from a checkout holding `.contacts.json` — the same machine as the Beacons refresher. Git-integrated Pages builds cannot publish this repo: `public/index.html` is gitignored and every HTML page is rendered with private contact values before publishing.
+
 The outbound click listener calls Cloudflare Zaraz on domains where Zaraz is enabled. Configure a Zaraz trigger for the event name `outbound_click` and an analytics tool action that forwards `link_id`, `link_label`, and `page_path`. Group events by link ID in the destination. Link IDs stay stable across label and order changes. A regular anchor handles navigation, including when JavaScript is disabled.
 
 The homepage loads the Beacons audience embed for inline signup. The hosted signup link remains available if the embed fails to render. Update contacts in `.contacts.json` and rerun the render command.
